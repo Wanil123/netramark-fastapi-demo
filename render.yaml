@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: netramark-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./netramark_demo.db
+      - key: PYTHON_VERSION
+        value: "3.12.0"
